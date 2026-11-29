@@ -329,7 +329,9 @@ xmmsv_dict_format (char *target, int len, const char *fmt, xmmsv_t *val)
 
 	pos = fmt;
 	while (strlen (target) + 1 < len) {
-		char *next_key, *key, *end;
+		const char *next_key;
+		char *key;
+		const char *end;
 		int keylen;
 		xmmsv_dict_iter_t *it;
 		xmmsv_t *v;
