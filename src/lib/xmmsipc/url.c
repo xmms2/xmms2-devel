@@ -113,7 +113,7 @@ void free_url (xmms_url_t *url)
  */
 static int strstrsplit (const char *str, const char *sep, char **former_result, char **latter_result)
 {
-	char *split;
+	const char *split;
 	char *former, *latter;
 
 	split = strstr (str, sep);
@@ -146,7 +146,7 @@ static int strstrsplit (const char *str, const char *sep, char **former_result, 
  */
 static int strchrsplit (const char *str, const char sep, char **former_result, char **latter_result)
 {
-	char *split;
+	const char *split;
 	char *former, *latter;
 
 	split = strchr (str, sep);
@@ -179,7 +179,7 @@ static int strchrsplit (const char *str, const char sep, char **former_result, c
  */
 static int strrchrsplit (const char *str, const char sep, char **former_result, char **latter_result)
 {
-	char *split;
+	const char *split;
 	char *former, *latter;
 
 	split = strrchr (str, sep);
@@ -213,7 +213,7 @@ static int strrchrsplit (const char *str, const char sep, char **former_result, 
  */
 static int strpchrsplit (const char *str, const char *pos, const char sep, char **former_result, char **latter_result)
 {
-	char *split;
+	const char *split;
 	char *former, *latter;
 
 	split = strchr (pos, sep);
