@@ -461,7 +461,7 @@ install_scripts (const gchar *into_dir)
 	GError *err = NULL;
 	gchar path[XMMS_PATH_MAX];
 	const gchar *f;
-	gchar *s;
+	const gchar *s;
 
 	s = strrchr (into_dir, G_DIR_SEPARATOR);
 	if (!s)
