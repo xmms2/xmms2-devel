@@ -61,7 +61,7 @@ xmms_build_path (const char *first, ...)
 static gchar *
 path_get_body (const gchar *path)
 {
-	gchar *beg, *end;
+	const gchar *beg, *end;
 
 	g_return_val_if_fail (path, NULL);
 
