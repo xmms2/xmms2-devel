@@ -81,11 +81,12 @@ xmms_m3u_plugin_setup (xmms_xform_plugin_t *xform_plugin)
 static gchar *
 get_extinf (const gchar *line)
 {
+	const gchar *t;
 	gchar *tmp;
 
 	if (!strncmp (line, "#EXTINF", 7)) {
-		if ((tmp=strchr (line, ','))) {
-			tmp = g_strstrip (g_strdup (++tmp));
+		if ((t=strchr (line, ','))) {
+			tmp = g_strstrip (g_strdup (++t));
 			if (*tmp) {
 				return tmp;
 			} else {
