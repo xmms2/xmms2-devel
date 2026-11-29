@@ -22,8 +22,8 @@ CSourceAdapter::CSourceAdapter (xmms_xform_t *xform)
 }
 
 int
-CSourceAdapter::Read (void * pBuffer, unsigned int nBytesToRead,
-                      unsigned int * pBytesRead)
+CSourceAdapter::Read (void * pBuffer, APE::int64 nBytesToRead,
+                      APE::int64 * pBytesRead)
 {
 	int ret = 0;
 	xmms_error_t error;
@@ -36,7 +36,7 @@ CSourceAdapter::Read (void * pBuffer, unsigned int nBytesToRead,
 	                       &error);
 	*pBytesRead = ret;
 
-	return (error.code == XMMS_ERROR_NONE) ? ERROR_SUCCESS : ERROR_IO_READ;
+	return (error.code == XMMS_ERROR_NONE) ? APE_ERROR_SUCCESS : APE_ERROR_IO_READ;
 }
 
 int
@@ -63,7 +63,7 @@ CSourceAdapter::Seek (APE::int64 nDistance, APE::SeekMethod nMoveMode)
 
 	pos = xmms_xform_seek (xform, nDistance, whence, &error);
 
-	return (error.code == XMMS_ERROR_NONE) ? ERROR_SUCCESS : -1;
+	return (error.code == XMMS_ERROR_NONE) ? APE_ERROR_SUCCESS : APE_ERROR_UNDEFINED;
 }
 
 APE::int64
@@ -76,7 +76,7 @@ CSourceAdapter::GetPosition ()
 
 	pos = xmms_xform_seek (xform, 0, XMMS_XFORM_SEEK_CUR, &error);
 
-	return (error.code == XMMS_ERROR_NONE) ? pos : -1;
+	return (error.code == XMMS_ERROR_NONE) ? pos : APE_ERROR_UNDEFINED;
 }
 
 APE::int64

@@ -39,28 +39,28 @@ public:
 
 	// open / close
 	int Open(const APE::str_utfn * pName, bool bOpenReadOnly = false) APE_OVERRIDE
-	{ return ERROR_SUCCESS; }
+	{ return APE_ERROR_SUCCESS; }
 
 	int Close () APE_OVERRIDE
-	{ return ERROR_SUCCESS; }
+	{ return APE_ERROR_SUCCESS; }
 
 	// read / write
-	int Read(void * pBuffer, unsigned int nBytesToRead, unsigned int * pBytesRead) APE_OVERRIDE;
-	int Write(const void * pBuffer, unsigned int nBytesToWrite, unsigned int * pBytesWritten = APE_NULL) APE_OVERRIDE
-	{ return ERROR_SUCCESS; }
+	int Read(void * pBuffer, APE::int64 nBytesToRead, APE::int64 * pBytesRead) APE_OVERRIDE;
+	int Write(const void * pBuffer, APE::int64 nBytesToWrite, APE::int64 * pBytesWritten = APE_NULL) APE_OVERRIDE
+	{ return APE_ERROR_SUCCESS; }
 
 	// seek
 	int Seek(APE::int64 nPosition, APE::SeekMethod nMethod) APE_OVERRIDE;
 
 	// creation / destruction
 	int Create (const APE::str_utfn * pName) APE_OVERRIDE
-	{ return ERROR_SUCCESS; }
+	{ return APE_ERROR_SUCCESS; }
 	int Delete () APE_OVERRIDE
-	{ return ERROR_SUCCESS; }
+	{ return APE_ERROR_SUCCESS; }
 
 	// other functions
 	int SetEOF () APE_OVERRIDE
-	{ return ERROR_SUCCESS; };
+	{ return APE_ERROR_SUCCESS; };
 	unsigned char * GetBuffer(int * pnBufferBytes) APE_OVERRIDE
 	{ return APE_NULL; }
 
