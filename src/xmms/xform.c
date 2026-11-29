@@ -170,13 +170,14 @@ xmms_xform_browse_add_entry (xmms_xform_t *xform, const gchar *filename,
                              guint32 flags)
 {
 	const gchar *url;
+	const gchar *t1;
 	gchar *efile, *eurl, *t;
 	gint l, isdir;
 
 	g_return_if_fail (filename);
 
-	t = strchr (filename, '/');
-	g_return_if_fail (!t); /* filenames can't contain '/', can they? */
+	t1 = strchr (filename, '/');
+	g_return_if_fail (!t1); /* filenames can't contain '/', can they? */
 
 	url = xmms_xform_get_url (xform);
 	g_return_if_fail (url);
