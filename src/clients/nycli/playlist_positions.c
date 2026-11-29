@@ -302,7 +302,7 @@ static gboolean
 playlist_positions_parse_currcontext (const gchar *expr, playlist_positions_t *p)
 {
 	gint before, after;
-	gchar *underscore;
+	const gchar *underscore;
 	gchar *endptr;
 	gint currpos;
 
