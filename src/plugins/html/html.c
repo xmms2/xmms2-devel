@@ -109,7 +109,8 @@ static gchar *
 parse_tag (const gchar *tag, const gchar *plspath)
 {
 	size_t urlend;
-	gchar *href, *url;
+	const gchar *href;
+	gchar *url;
 
 	g_return_val_if_fail (tag, NULL);
 	g_return_val_if_fail (plspath, NULL);
