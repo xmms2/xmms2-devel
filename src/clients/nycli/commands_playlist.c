@@ -407,7 +407,7 @@ cli_add_guesspls (cli_context_t *ctx, const gchar *url)
 static gboolean
 cli_add_guessfile (const gchar *pattern)
 {
-	char *p;
+	const char *p;
 	struct stat filestat;
 
 	/* if matches a local path, it's probably a file */
